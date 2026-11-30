@@ -423,4 +423,13 @@
   ready(function(){roll();heroDither();servicios()});
 
   ready(function(){sentence();intro();words();gallery3d()});
+
+  /* nav oculto mientras se ve la galería (desktop) */
+  ready(function(){
+    var b=d.body,tk=false;
+    function chk(){tk=false;var g=d.getElementById('galeria');if(!g){b.classList.remove('gal-in');return}
+      var r=g.getBoundingClientRect();b.classList.toggle('gal-in',r.top<90&&r.bottom>90)}
+    function rq(){if(!tk){tk=true;requestAnimationFrame(chk)}}
+    addEventListener('scroll',rq,{passive:true});addEventListener('resize',rq);setTimeout(chk,800);chk();
+  });
 })();

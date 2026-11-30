@@ -125,3 +125,11 @@ html[data-onze] #hero .hname,html[data-onze] #hero .hsub{width:100%!important;ma
 html[data-onze] #hero .hsub{text-indent:4px}
 html[data-onze] #hero .hct{margin:0 auto!important;align-items:center!important}
 }
+
+
+/* v17 · experiencia: dither del cursor en toda la sección (desktop) */
+@media(min-width:769px){
+html[data-onze] #experiencia .on-dither{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:0!important;opacity:.9}
+html[data-onze] #experiencia .on-sv{position:relative;z-index:1}
+body.gal-in #nav{}
+}

@@ -406,3 +406,12 @@ html[data-onze] .sb{background:#eee8da!important;border:0!important;padding-top:
 
 /* v16 · proceso: al seleccionar (rojo) el número va en negro */
 #proceso .prs:hover .prn,#proceso .prs:active .prn,#proceso .prs:focus-within .prn,#proceso .prs.is-on .prn{color:#000!important;background:var(--r,#ff1a1a)!important;border-color:var(--r,#ff1a1a)!important}
+
+
+/* v17 · desktop: nav fuera en la galería; dither del cursor cubre toda la sección */
+.on-dither-c{transition:none}
+@media(min-width:769px){
+#nav{transition:transform .45s cubic-bezier(.23,1,.32,1),opacity .3s}
+body.gal-in #nav{transform:translateY(-130%)!important;opacity:0!important;pointer-events:none!important}
+html #servicios .on-dither-c{inset:0!important;top:0!important;right:0!important;left:0!important;bottom:0!important;width:100%!important;height:100%!important;opacity:.9}
+}
