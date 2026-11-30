@@ -246,11 +246,17 @@
       var loader=new T.TextureLoader();loader.setCrossOrigin('anonymous');
       var posters=items.map(function(it,i){
         var piv=new T.Group();scene.add(piv);
-        var ph=2.5,pw=ph*.75;
-        var frame=new T.Mesh(new T.BoxGeometry(pw+.14,ph+.14,.05),new T.MeshStandardMaterial({color:0x050505,roughness:.6}));frame.position.set(0,2.05,-R+.03);piv.add(frame);
-        var mat=new T.MeshBasicMaterial({color:0x2a2a2a});var mesh=new T.Mesh(new T.PlaneGeometry(pw,ph),mat);mesh.position.set(0,2.05,-R+.065);mesh.userData.i=i;piv.add(mesh);
+        var ph=2.2,pw=ph*.75;
+        var frame=new T.Mesh(new T.BoxGeometry(pw+.14,ph+.14,.05),new T.MeshStandardMaterial({color:0x050505,roughness:.6}));frame.position.set(0,1.95,-R+.03);piv.add(frame);
+        var mat=new T.MeshBasicMaterial({color:0x2a2a2a});var mesh=new T.Mesh(new T.PlaneGeometry(pw,ph),mat);mesh.position.set(0,1.95,-R+.065);mesh.userData.i=i;piv.add(mesh);
         loader.load(it.s,function(tx){tx.encoding=T.sRGBEncoding;tx.anisotropy=4;mat.map=tx;mat.color.set(0xffffff);mat.needsUpdate=true;
-          var a=tx.image.width/tx.image.height,h2=Math.min(ph,2.05/a),w2=h2*a;mesh.geometry.dispose();mesh.geometry=new T.PlaneGeometry(w2,h2);frame.geometry.dispose();frame.geometry=new T.BoxGeometry(w2+.14,h2+.14,.05)},undefined,function(){});
+          var a=tx.image.width/tx.image.height,h2=Math.min(ph,1.85/a),w2=h2*a;mesh.geometry.dispose();mesh.geometry=new T.PlaneGeometry(w2,h2);frame.geometry.dispose();frame.geometry=new T.BoxGeometry(w2+.14,h2+.14,.05)},undefined,function(){});
+        var lc=d.createElement('canvas');lc.width=1024;lc.height=256;var lx=lc.getContext('2d');
+        lx.fillStyle='#fff';lx.font='600 64px Inter,sans-serif';lx.textBaseline='top';lx.fillText(it.n.length>26?it.n.slice(0,25)+'…':it.n,0,24);
+        lx.fillStyle='rgba(255,255,255,.62)';lx.font='400 38px Inter,sans-serif';
+        var dw=it.d.split(' '),ln='',ly=118,lines=0;dw.forEach(function(w){var t=ln?ln+' '+w:w;if(lx.measureText(t).width>1000&&lines<2){lx.fillText(ln,0,ly);ly+=48;lines++;ln=w}else ln=t});if(lines<2)lx.fillText(ln,0,ly);
+        var ltx=new T.CanvasTexture(lc);ltx.encoding=T.sRGBEncoding;
+        var lbl=new T.Mesh(new T.PlaneGeometry(2.0,.5),new T.MeshBasicMaterial({map:ltx,transparent:true,depthWrite:false}));lbl.position.set(-.05,.62,-R+.07);piv.add(lbl);
         var wp=new T.Mesh(new T.PlaneGeometry(3.4,5),new T.MeshBasicMaterial({map:poolTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.28}));wp.position.set(0,2.2,-R-.2+.2);piv.add(wp);
         var fp=new T.Mesh(new T.PlaneGeometry(4,4),new T.MeshBasicMaterial({map:poolTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));fp.rotation.x=-Math.PI/2;fp.position.set(0,.02,-R+1.7);piv.add(fp);pools.push(fp.material);
         return{piv:piv,m:mesh,ang:i*.4,tang:i*.4,sc:1,tsc:1,slot:i};
@@ -260,7 +266,7 @@
       var cap=sec.querySelector('.gl-cap'),capK=sec.querySelector('.gl-k'),capN=sec.querySelector('.gl-n'),capD=sec.querySelector('.gl-d'),capO=sec.querySelector('.gl-open');
       var arrows=[].slice.call(sec.querySelectorAll('.gl-arrow'));
       function caption(){
-        var it=items[list[cur]];capK.textContent=String(cur+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0')+' · '+cats[it.c].n;capN.textContent=it.n;capD.textContent=it.d;capO.href=it.h;
+        var it=items[list[cur]];capK.textContent=String(cur+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0')+' · '+it.n;capN.textContent=cats[it.c].n+'.';capD.textContent=it.d;capO.href=it.h;
         cap.classList.remove('is-in');void cap.offsetWidth;cap.classList.add('is-in');
         arrows[0].disabled=cur===0;arrows[1].disabled=cur===list.length-1;
       }
@@ -312,8 +318,8 @@
           p.piv.rotation.y=-p.ang;p.piv.scale.setScalar(Math.max(.001,p.sc));if(p.sc<.01&&p.tsc===0)p.piv.visible=false;
         });
         var a=A+yaw;
-        pos.set(Math.sin(A)*RC,1.8,-Math.cos(A)*RC);
-        look.set(Math.sin(a)*R,2.0+pit,-Math.cos(a)*R);
+        pos.set(Math.sin(A)*RC,1.5,-Math.cos(A)*RC);
+        look.set(Math.sin(a)*R,1.7+pit,-Math.cos(a)*R);
         cam.position.copy(pos);cam.lookAt(look);pt.position.set(pos.x*.8,3.4,pos.z*.8);
         ren.render(scene,cam);
       }
