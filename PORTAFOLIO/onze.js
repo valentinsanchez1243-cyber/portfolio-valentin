@@ -283,7 +283,7 @@
         var sh=new T.Mesh(wall==='out'?G.shO:G.shI,shadowM);sh.position.set(.04,1.85,.01);sh.renderOrder=2;
         var fr=new T.Mesh(G.box,s.frame);fr.position.set(0,1.95,.045);
         var pr=new T.Mesh(G.plane,s.print);pr.position.set(0,1.95,.077);pr.userData={slot:slots.length,angle:t,wall:wall};
-        var lb=new T.Mesh(G.lab,s.label);lb.position.set(-.22,1.95-.96152-.42,.02);lb.renderOrder=3;
+        var lb=new T.Mesh(G.lab,s.label);lb.position.set(-.17,1.95-.96152-.42,.1);lb.renderOrder=3;
         var fm=new T.Mesh(G.fl,s.floorM);fm.rotation.x=-PI/2;fm.position.set(0,.004,.75);fm.renderOrder=1;
         var can=new T.Mesh(G.can,canM);can.position.copy(lf).addScaledVector(ld,.04);can.quaternion.copy(lq);
         var lens=new T.Mesh(G.lens,lensM);lens.position.copy(lf).addScaledVector(ld,-.065);lens.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),ld.clone().negate());
@@ -316,7 +316,7 @@
           var o=itemTex(k);if(o.t){s.print.map=o.t;s.print.color.set(0xffffff);s.print.needsUpdate=true;
             var h=1.923,w=h*o.a;if(w>1.75){w=1.75;h=w/o.a}if(h<1.1){h=1.1;w=h*o.a}
             s.pr.scale.set(w/1.36,h/1.92304,1);s.fr.scale.set((w+.07)/1.43,(h+.07)/1.99304,1);
-            s.lab.position.set(-w/2+.75,1.95-h/2-.4,.02)}
+            s.lab.position.set(-w/2+.80,1.95-h/2-.4,.1)}
           var lt=labTex(k);s.label.map=lt;s.label.needsUpdate=true})}
       refresh();
       /* tema */
