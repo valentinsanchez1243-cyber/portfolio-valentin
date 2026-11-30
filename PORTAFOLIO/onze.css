@@ -403,3 +403,6 @@ html[data-onze] .sb{background:#eee8da!important;border:0!important;padding-top:
 
 /* v14: la tira se superpone a lo de arriba y abajo (sin franja negra) */
 .mw,.sb{position:relative!important;z-index:20!important;margin-top:-14px!important;margin-bottom:-14px!important}
+
+/* v16 · proceso: al seleccionar (rojo) el número va en negro */
+#proceso .prs:hover .prn,#proceso .prs:active .prn,#proceso .prs:focus-within .prn,#proceso .prs.is-on .prn{color:#000!important;background:var(--r,#ff1a1a)!important;border-color:var(--r,#ff1a1a)!important}

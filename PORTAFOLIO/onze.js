@@ -208,7 +208,7 @@
     });
     if(!items.length)return;
     var ok=false;try{var c=d.createElement('canvas');ok=!!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){}
-    if(!ok||reduce||matchMedia('(max-width:768px)').matches||matchMedia('(pointer:coarse)').matches){gallery();return}
+    if(!ok||reduce){gallery();return}
     var sec=d.createElement('section');sec.id='galeria';sec.className='on-gal';sec.setAttribute('aria-label','Galería de proyectos');
     var pills='<button type="button" class="gl-pill is-on" data-c="-1">Todos</button>'+cats.map(function(k,i){return'<button type="button" class="gl-pill" data-c="'+i+'">'+k.n+'</button>'}).join('');
     var arrow=function(dir,p){return'<button type="button" class="gl-arrow" data-d="'+dir+'" aria-label="'+(dir<0?'Proyecto anterior':'Proyecto siguiente')+'"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="'+p+'" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>'};
@@ -252,6 +252,15 @@
       var railM=bm({color:P.rail}),rl1=new T.Mesh(new T.TorusGeometry(16.95,.025,6,200),railM),rl2=new T.Mesh(new T.TorusGeometry(13.25,.025,6,160),railM);
       [rl1,rl2].forEach(function(r){r.rotation.x=PI/2;r.position.y=HC-.06});
       scene.add(wallO,wallI,floor,ceil,rl1,rl2);
+      /* alfombra roja a lo largo del pasillo */
+      function carpetTex(){return cvTex(512,512,function(x){x.fillStyle=P.night?'#7d0b10':'#c5151b';x.fillRect(0,0,512,512);
+        for(var i=0;i<9000;i++){var v=Math.random();x.fillStyle=v<.5?'rgba(0,0,0,'+(Math.random()*.14)+')':'rgba(255,120,120,'+(Math.random()*.07)+')';x.fillRect(Math.random()*512,Math.random()*512,1+Math.random()*2,1)}})}
+      var carpetM=bm({map:carpetTex()});carpetM.map.wrapS=carpetM.map.wrapT=T.RepeatWrapping;carpetM.map.repeat.set(10,10);
+      carpetM.polygonOffset=true;carpetM.polygonOffsetFactor=-2;carpetM.polygonOffsetUnits=-2;var carpet=new T.Mesh(new T.RingGeometry(13.15,16.95,160,1),carpetM);carpet.rotation.x=-PI/2;carpet.position.y=.003;
+      var trimM=bm({color:'#e8d9a8',polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3});
+      var trimA=new T.Mesh(new T.RingGeometry(13.15,13.27,160,1),trimM),trimB=new T.Mesh(new T.RingGeometry(16.83,16.95,160,1),trimM);
+      [trimA,trimB].forEach(function(m){m.rotation.x=-PI/2;m.position.y=.0035});
+      scene.add(carpet,trimA,trimB);
       function lightTex(){var X=P.light;return{
         pool:cvTex(256,512,function(x){x.translate(128,200);x.scale(1,1.55);var g=x.createRadialGradient(0,0,0,0,0,118);g.addColorStop(0,'rgba('+X+',1)');g.addColorStop(.4,'rgba('+X+',.55)');g.addColorStop(.75,'rgba('+X+',.14)');g.addColorStop(1,'rgba('+X+',0)');x.fillStyle=g;x.fillRect(-128,-200/1.55,256,512/1.55)}),
         glow:rad(128,0,64,[[0,'rgba(255,248,235,1)'],[.18,'rgba('+X+',.7)'],[1,'rgba('+X+',0)']]),
@@ -322,7 +331,7 @@
       /* tema */
       function setTheme(n){theme=n;P=TH[n];scene.background=new T.Color(P.room);scene.fog=new T.Fog(P.room,P.fog[0],P.fog[1]);
         wallO.material.map=grad(P.outer);wallI.material.map=grad(P.inner);floor.material.map=rad(512,3123.2/18,256,P.floor);ceil.material.color.set(P.ceiling);railM.color.set(P.rail);canM.color.set(P.can);
-        LT=lightTex();shadowM.map=LT.sh;
+        LT=lightTex();shadowM.map=LT.sh;carpetM.map=carpetTex();carpetM.map.wrapS=carpetM.map.wrapT=T.RepeatWrapping;carpetM.map.repeat.set(10,10);carpetM.needsUpdate=true;
         slots.forEach(function(s){s.pool.map=LT.pool;s.floorM.map=LT.fl;s.glow.map=LT.glow;s.beam.uniforms.uColor.value.set('rgb('+P.light+')');
           [s.pool,s.floorM,s.glow].forEach(function(m){m.blending=blend();m.needsUpdate=true});s.cur=-1});
         [wallO,wallI,floor,ceil].forEach(function(m){m.material.needsUpdate=true});shadowM.needsUpdate=true;canM.needsUpdate=true;refresh()}
