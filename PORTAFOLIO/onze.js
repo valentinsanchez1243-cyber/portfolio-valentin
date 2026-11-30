@@ -153,7 +153,7 @@
     var lamps=o.lamps||[.55,.7],inten=o.intensity==null?.5:o.intensity;
     function size(){var r=host.getBoundingClientRect();W=Math.max(8,Math.ceil(r.width/cell));H=Math.max(8,Math.ceil(r.height/cell));cv.width=W;cv.height=H;gl.viewport(0,0,W,H)}
     size();addEventListener('resize',size);
-    if(o.follow){
+    if(o.follow&&!matchMedia('(pointer:coarse)').matches){
       host.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();m.tx=(e.clientX-r.left)/r.width;m.ty=1-(e.clientY-r.top)/r.height;m.tz=1},{passive:true});
       host.addEventListener('pointerleave',function(){m.tz=0});
     }
@@ -208,7 +208,7 @@
     });
     if(!items.length)return;
     var ok=false;try{var c=d.createElement('canvas');ok=!!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){}
-    if(!ok||reduce){gallery();return}
+    if(!ok||reduce||matchMedia('(max-width:768px)').matches||matchMedia('(pointer:coarse)').matches){gallery();return}
     var sec=d.createElement('section');sec.id='galeria';sec.className='on-gal';sec.setAttribute('aria-label','Galería de proyectos');
     var pills='<button type="button" class="gl-pill is-on" data-c="-1">Todos</button>'+cats.map(function(k,i){return'<button type="button" class="gl-pill" data-c="'+i+'">'+k.n+'</button>'}).join('');
     var arrow=function(dir,p){return'<button type="button" class="gl-arrow" data-d="'+dir+'" aria-label="'+(dir<0?'Proyecto anterior':'Proyecto siguiente')+'"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="'+p+'" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>'};
