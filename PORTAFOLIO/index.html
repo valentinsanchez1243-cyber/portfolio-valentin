@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Valentín Sánchez | Portfolio</title>
   <link
-    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fjalla+One&family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fjalla+One&family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@100..900&display=swap"
     rel="stylesheet">
   <style>
     :root {
@@ -4065,12 +4065,12 @@ adding: 30px 24px !important; }
     #previews .dev-phone { width: 22%; border: 5px solid #0a0a0c; border-radius: 22px; box-shadow: 0 0 0 2px #a9a9b2, 0 0 0 3px #3b3b41, 0 28px 56px rgba(0,0,0,.7); }
     .dev-phone.is-empty::after { font-size: .9rem; letter-spacing: 3px; }
   </style>
-<link rel="stylesheet" href="motion.css?v=1795728571"><link rel="stylesheet" href="onze.css?v=1796020009">
-<script defer src="motion.js?v=1795728571"></script><script defer src="onze.js?v=1796020009"></script>
+<link rel="stylesheet" href="motion.css?v=1795728571"><link rel="stylesheet" href="onze.css?v=1796100004">
+<script defer src="motion.js?v=1795728571"></script><script defer src="onze.js?v=1796100004"></script>
 </head>
 
 <body>
-<div class="on-intro" role="presentation"><h2 class="hn on-hn" aria-label="Valentín Sánchez"><span class="on-l"><i>VALENTÍN</i></span><br><span class="on-l acc"><i>SÁNCHEZ</i></span></h2><button class="on-skip" type="button">Saltar intro</button></div>
+<div class="on-intro" role="presentation"><h2 class="hn on-hn" aria-label="Valentín Sánchez"><span class="on-l"><i>Valentín</i></span><br><span class="on-l acc"><i>Sánchez</i></span></h2><button class="on-skip" type="button">Saltar intro</button></div>
 
   <nav id="nav">
     <a href="index.html" class="nl" style="text-decoration:none;">VS<span>.</span></a>
@@ -4110,7 +4110,7 @@ adding: 30px 24px !important; }
     <div class="hgl"></div>
     <!-- CAPA 1: Nombre detrás de la foto -->
     <h1 class="hn" style="position:absolute;z-index:1;width:100%;text-align:center;pointer-events:none;">
-      VALENTÍN<br><span class="acc">SÁNCHEZ</span></h1>
+      Valentín<br><span class="acc">Sánchez</span></h1>
     <!-- CAPA 2: Foto recortada encima del nombre -->
     <img src="https://valentin-cdn.b-cdn.net/PORTADAS/fotos-mias/deperfil-recortado.webp" alt="Valentín Sánchez"
       class="hero-cutout">
@@ -5586,7 +5586,7 @@ adding: 30px 24px !important; }
   </section>
 
   <footer>
-    <div class="flo">VALENTÍN <br>SÁNCHEZ<span>.</span></div>
+    <div class="flo">Valentín <br>Sánchez<span>.</span></div>
     <div class="fco">© 2025 · Diseñador · Editor · Productor · Córdoba, AR</div>
   </footer>
 
@@ -5857,6 +5857,7 @@ adding: 30px 24px !important; }
     });
 
     (function ar() {
+      if(document.documentElement.hasAttribute('data-onze'))return;
       rx += (mx - rx) * .13; ry += (my - ry) * .13;
       cr.style.transform = `translate(calc(${rx}px - 50%),calc(${ry}px - 50%))`;
       requestAnimationFrame(ar);
@@ -5901,6 +5902,7 @@ adding: 30px 24px !important; }
       tp.push({ e, x: 0, y: 0 });
     }
     (function at() {
+      if(document.documentElement.hasAttribute('data-onze'))return;
       let px = mx, py = my;
       for (let i = 0; i < TR; i++) {
         const sp = .38 - i * .04;
@@ -5986,6 +5988,7 @@ adding: 30px 24px !important; }
         });
       }
       function tickParticles() {
+        if(document.documentElement.hasAttribute('data-onze'))return;
         const nw = nav.offsetWidth;
         const nh = nav.offsetHeight;
         particles.forEach(p => {
@@ -6282,6 +6285,7 @@ adding: 30px 24px !important; }
   <script>
   (function(){
     if (window.innerWidth <= 768) return; // solo desktop
+    if(document.documentElement.hasAttribute('data-onze'))return;
     if (document.getElementById('ag-canvas')) return; // ya inicializado
 
     var canvas = document.createElement('canvas');
