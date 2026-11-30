@@ -72,7 +72,7 @@ body{background-image:none!important;background-color:#0b0b0b!important}
 #sobre,#proceso,#proyectos-carousel{background:#141414!important}
 .hgl{display:none}
 /* sin cursor custom ni burbuja roja */
-#cd,#cr,#ag-canvas{display:none!important}
+#ag-canvas{display:none!important}
 body,.pc,.mx{cursor:auto!important}
 .pc{cursor:pointer!important}
 
@@ -297,3 +297,14 @@ html[data-onze] #hero .hn{padding-right:16vw!important;padding-left:0!important;
 .gl-open i::before{content:'\2192';font-style:normal}
 .gl-stage[data-theme=light] .gl-open{background:#0b0b0b;color:#fff}
 @media(max-width:768px){.on-gal{padding-top:72px}.gl-head,.gl-bar{padding-left:20px;padding-right:20px}.gl-pills{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.gl-pill{flex:none}.gl-all{display:none}.gl-cap{left:20px;bottom:84px;max-width:calc(100% - 40px)}.gl-stage{height:72vh}.gl-theme{top:12px;right:12px}}
+
+/* v5.1 — tras el video */
+html[data-onze] .gl-ttl{font-size:clamp(44px,6.2vw,92px)!important;line-height:.95!important}
+html[data-onze] .gl-lab{font-size:13px}
+html[data-onze] #hero .hn{font-size:clamp(44px,6.6vw,104px)!important}
+.gl-cap{display:flex;flex-direction:column;max-width:min(78%,900px)!important;left:28px;bottom:24px}
+.gl-cap .gl-n{order:1;font-size:clamp(44px,7vw,112px)!important;letter-spacing:-.06em!important;line-height:.9!important;margin:0 0 10px}
+.gl-cap .gl-k{order:2;font-size:14px;opacity:.75}
+.gl-cap .gl-d{order:3}.gl-cap .gl-open{order:4;align-self:flex-start}
+.gl-arrows{left:auto!important;right:24px!important;transform:none!important}
+@media(max-width:768px){.gl-cap .gl-n{font-size:clamp(34px,11vw,60px)!important}.gl-arrows{right:12px!important;bottom:12px!important}.gl-cap{bottom:76px}}

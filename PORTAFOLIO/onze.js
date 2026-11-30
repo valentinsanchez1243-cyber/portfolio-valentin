@@ -228,7 +228,7 @@
       ren.domElement.className='gl-canvas';stage.insertBefore(ren.domElement,stage.firstChild);
       var cv=ren.domElement,scene=new T.Scene(),cam=new T.PerspectiveCamera(W/H<1?70:48,W/H,.1,60);
       var R=7,RC=2.1,N=items.length;
-      var NIGHT={bg:0x0b0b0b,wall:0x151515,floor:0x0a0a0a,hemi:.08,pt:.45},DAY={bg:0xe6e6e6,wall:0xf1f1f1,floor:0xd6d6d6,hemi:1.05,pt:.45};
+      var NIGHT={bg:0x0b0b0b,wall:0x151515,floor:0x0a0a0a,hemi:.04,pt:.12},DAY={bg:0xe6e6e6,wall:0xf1f1f1,floor:0xd6d6d6,hemi:1.05,pt:.45};
       scene.background=new T.Color(NIGHT.bg);scene.fog=new T.Fog(NIGHT.bg,9,26);
       var hemi=new T.HemisphereLight(0xffffff,0x222222,NIGHT.hemi);scene.add(hemi);
       var pt=new T.PointLight(0xfff0dc,NIGHT.pt,14,1.5);scene.add(pt);
@@ -251,7 +251,7 @@
         var mat=new T.MeshBasicMaterial({color:0x2a2a2a});var mesh=new T.Mesh(new T.PlaneGeometry(pw,ph),mat);mesh.position.set(0,2.05,-R+.065);mesh.userData.i=i;piv.add(mesh);
         loader.load(it.s,function(tx){tx.encoding=T.sRGBEncoding;tx.anisotropy=4;mat.map=tx;mat.color.set(0xffffff);mat.needsUpdate=true;
           var a=tx.image.width/tx.image.height,h2=Math.min(ph,2.05/a),w2=h2*a;mesh.geometry.dispose();mesh.geometry=new T.PlaneGeometry(w2,h2);frame.geometry.dispose();frame.geometry=new T.BoxGeometry(w2+.14,h2+.14,.05)},undefined,function(){});
-        var wp=new T.Mesh(new T.PlaneGeometry(5.6,6),new T.MeshBasicMaterial({map:poolTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.5}));wp.position.set(0,2.2,-R-.2+.2);piv.add(wp);
+        var wp=new T.Mesh(new T.PlaneGeometry(3.4,5),new T.MeshBasicMaterial({map:poolTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.28}));wp.position.set(0,2.2,-R-.2+.2);piv.add(wp);
         var fp=new T.Mesh(new T.PlaneGeometry(4,4),new T.MeshBasicMaterial({map:poolTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));fp.rotation.x=-Math.PI/2;fp.position.set(0,.02,-R+1.7);piv.add(fp);pools.push(fp.material);
         return{piv:piv,m:mesh,ang:i*.4,tang:i*.4,sc:1,tsc:1,slot:i};
       });
