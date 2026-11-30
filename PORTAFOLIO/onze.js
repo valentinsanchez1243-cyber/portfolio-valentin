@@ -211,11 +211,13 @@
     var pills='<button type="button" class="gl-pill is-on" data-c="-1">Todos</button>'+cats.map(function(k,i){return'<button type="button" class="gl-pill" data-c="'+i+'">'+k.n+'</button>'}).join('');
     var arrow=function(dir,p){return'<button type="button" class="gl-arrow" data-d="'+dir+'" aria-label="'+(dir<0?'Proyecto anterior':'Proyecto siguiente')+'"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="'+p+'" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>'};
     sec.innerHTML='<div class="gl-head"><p class="gl-lab">Proyectos</p><h2 class="gl-ttl">Galería.<sup>('+items.length+')</sup></h2></div>'+
-     '<div class="gl-bar"><div class="gl-pills" role="group" aria-label="Filtrar por categoría">'+pills+'</div><a class="gl-all" href="#proyectos-carousel">Ver todos ↓</a></div>'+
+     '<div class="gl-bar"><div class="gl-pills" role="group" aria-label="Filtrar por categoría">'+pills+'</div><div class="gl-view" role="group" aria-label="Vista"><button type="button" class="gl-vb is-on" data-v="gal">Galería</button><button type="button" class="gl-vb" data-v="list">Lista</button><button type="button" class="gl-vb" data-v="grid">Pósters</button></div></div>'+
      '<div class="gl-stage" data-theme="dark" tabindex="0" role="region" aria-label="Galería: usá las flechas, arrastrá o tocá un cuadro para pararte enfrente.">'+
      '<div class="gl-ui"><div class="gl-arrows">'+arrow(-1,'M16 10H4m5-5-5 5 5 5')+arrow(1,'M4 10h12m-5-5 5 5-5 5')+'</div>'+
      '<div class="gl-theme" role="group" aria-label="Luz de la sala"><button type="button" aria-pressed="true" data-t="dark">Noche</button><button type="button" aria-pressed="false" data-t="light">Día</button></div>'+
-     '<div class="gl-cap"><p class="gl-k"></p><h3 class="gl-n"></h3><p class="gl-d"></p><a class="gl-open" href="#">Ver proyecto <i></i></a></div></div></div>';
+     '<div class="gl-cap"><p class="gl-k">Estás pasando por</p><h3 class="gl-n"></h3><p class="gl-d"></p><a class="gl-open" href="#">Ver proyecto</a></div>'+
+     '<div class="gl-hint"><p>Arrastrá para caminar la sala</p><p>Tocá un cuadro para verlo de cerca</p><button type="button" class="gl-fs">Pantalla completa ↗</button></div></div></div>'+
+     '<ul class="gl-list" aria-label="Lista de proyectos"></ul><div class="gl-grid" aria-label="Pósters"></div>';
     host.parentNode.insertBefore(sec,host);
     var stage=sec.querySelector('.gl-stage');
     var s=d.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
@@ -226,7 +228,7 @@
       var W=stage.clientWidth,H=stage.clientHeight;
       var ren=new T.WebGLRenderer({antialias:true,alpha:false});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(W,H);ren.outputEncoding=T.sRGBEncoding;
       ren.domElement.className='gl-canvas';stage.insertBefore(ren.domElement,stage.firstChild);
-      var cv=ren.domElement,scene=new T.Scene(),cam=new T.PerspectiveCamera(W/H<1?70:58,W/H,.1,60);
+      var cv=ren.domElement,scene=new T.Scene(),cam=new T.PerspectiveCamera(W/H<1?70:62,W/H,.1,60);
       var R=7,RC=2.1,N=items.length;
       var NIGHT={bg:0x0b0b0b,wall:0x0e0e0e,floor:0x080808,hemi:.015,pt:.05},DAY={bg:0xe6e6e6,wall:0xf1f1f1,floor:0xd6d6d6,hemi:1.05,pt:.45};
       scene.background=new T.Color(NIGHT.bg);scene.fog=new T.Fog(NIGHT.bg,9,26);
@@ -247,7 +249,7 @@
       var loader=new T.TextureLoader();loader.setCrossOrigin('anonymous');
       var posters=items.map(function(it,i){
         var piv=new T.Group();scene.add(piv);
-        var ph=2.2,pw=ph*.75;
+        var ph=2.6,pw=ph*.75;
         var frame=new T.Mesh(new T.BoxGeometry(pw+.14,ph+.14,.05),new T.MeshStandardMaterial({color:0xf0f0f0,roughness:.5}));frame.position.set(0,1.95,-R+.03);piv.add(frame);
         var mat=new T.MeshBasicMaterial({color:0x2a2a2a});var mesh=new T.Mesh(new T.PlaneGeometry(pw,ph),mat);mesh.position.set(0,1.95,-R+.065);mesh.userData.i=i;piv.add(mesh);
         loader.load(it.s,function(tx){tx.encoding=T.sRGBEncoding;tx.anisotropy=4;mat.map=tx;mat.color.set(0xffffff);mat.needsUpdate=true;
@@ -267,16 +269,24 @@
       var cap=sec.querySelector('.gl-cap'),capK=sec.querySelector('.gl-k'),capN=sec.querySelector('.gl-n'),capD=sec.querySelector('.gl-d'),capO=sec.querySelector('.gl-open');
       var arrows=[].slice.call(sec.querySelectorAll('.gl-arrow'));
       function caption(){
-        var it=items[list[cur]];capK.textContent=String(cur+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0')+' · '+it.n;capN.textContent=cats[it.c].n+'.';capD.textContent=it.d;capO.href=it.h;
+        var it=items[list[cur]];capN.textContent=cats[it.c].n+'.';capD.textContent='';capO.href=it.h;capO.textContent='Ver '+it.n+' →';
         cap.classList.remove('is-in');void cap.offsetWidth;cap.classList.add('is-in');
         arrows[0].disabled=cur===0;arrows[1].disabled=cur===list.length-1;
       }
       function go(i){i=Math.max(0,Math.min(list.length-1,i));var ch=i!==cur;cur=i;tA=cur*STEP;fzT=1;if(ch)caption()}
+      var lEl=sec.querySelector('.gl-list'),gEl=sec.querySelector('.gl-grid');
+      function esc(t){return String(t).replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
+      function renderLists(){
+        lEl.innerHTML=list.map(function(i,k){var it=items[i];return'<li><a href="'+esc(it.h)+'"><span class="gl-ln">'+String(k+1).padStart(2,'0')+'</span><span class="gl-lt">'+esc(it.n)+'</span><span class="gl-lc">'+esc(cats[it.c].n)+'</span><span class="gl-ld">'+esc(it.d)+'</span></a></li>'}).join('');
+        gEl.innerHTML=list.map(function(i){var it=items[i];return'<a class="gl-card" href="'+esc(it.h)+'"><img src="'+esc(it.s)+'" alt="'+esc(it.n)+'" loading="lazy"><span>'+esc(it.n)+'</span><em>'+esc(cats[it.c].n)+'</em></a>'}).join('');
+      }
+      sec.querySelectorAll('.gl-vb').forEach(function(b){b.addEventListener('click',function(){sec.querySelectorAll('.gl-vb').forEach(function(x){x.classList.toggle('is-on',x===b)});sec.dataset.view=b.dataset.v})});
+      sec.querySelector('.gl-fs').addEventListener('click',function(){if(d.fullscreenElement)d.exitFullscreen();else if(stage.requestFullscreen)stage.requestFullscreen()});
       function apply(c){
         list=[];items.forEach(function(it,i){if(c<0||it.c===c)list.push(i)});
         STEP=stepFor(list.length);
         posters.forEach(function(p,i){var sl=list.indexOf(i);p.slot=sl;if(sl>-1){p.tang=sl*STEP;p.tsc=1;p.piv.visible=true}else{p.tsc=0}});
-        cur=0;tA=0;caption();
+        cur=0;tA=0;caption();renderLists();
       }
       apply(-1);posters.forEach(function(p){p.ang=p.tang});A=0;
       sec.querySelectorAll('.gl-pill').forEach(function(b){b.addEventListener('click',function(){
@@ -303,7 +313,7 @@
         stage.dataset.theme=b.dataset.t;stage.querySelectorAll('.gl-theme button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});mixT=b.dataset.t==='light'?1:0})});
       var vis=false;
       new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)requestAnimationFrame(loop)}).observe(stage);
-      addEventListener('resize',function(){var w=stage.clientWidth,h=stage.clientHeight;ren.setSize(w,h);cam.aspect=w/h;cam.fov=w/h<1?70:58;cam.updateProjectionMatrix()});
+      addEventListener('resize',function(){var w=stage.clientWidth,h=stage.clientHeight;ren.setSize(w,h);cam.aspect=w/h;cam.fov=w/h<1?70:62;cam.updateProjectionMatrix()});
       var look=new T.Vector3(),pos=new T.Vector3(),yaw=0,pit=0;
       function loop(){
         if(!vis)return;requestAnimationFrame(loop);
@@ -320,7 +330,7 @@
         });
         var a=A+yaw;
         fz+=(fzT-fz)*.06;
-        var rc=4.6+(2.4-4.6)*fz,lo=.62*(1-fz),la=A+yaw*.6+lo;
+        var rc=3.3+(2.4-3.3)*fz,lo=.95*(1-fz),la=A+yaw*.6+lo;
         pos.set(Math.sin(A)*rc,1.5,-Math.cos(A)*rc);
         look.set(Math.sin(la)*R,1.7+pit,-Math.cos(la)*R);
         cam.position.copy(pos);cam.lookAt(look);pt.position.set(pos.x*.8,3.4,pos.z*.8);
@@ -329,7 +339,7 @@
     }
   }
 
-  ready(function(){roll();servicios()});
+  ready(function(){roll();heroDither();servicios()});
 
   ready(function(){sentence();intro();words();gallery3d()});
 })();
