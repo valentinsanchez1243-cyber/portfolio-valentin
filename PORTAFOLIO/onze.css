@@ -415,3 +415,7 @@ html[data-onze] .sb{background:#eee8da!important;border:0!important;padding-top:
 body.gal-in #nav{transform:translateY(-130%)!important;opacity:0!important;pointer-events:none!important}
 html #servicios .on-dither-c{inset:0!important;top:0!important;right:0!important;left:0!important;bottom:0!important;width:100%!important;height:100%!important;opacity:.9}
 }
+
+/* v18: Quick Look sin ícono, solo número + nombre */
+html #previews .ptab-icon{display:none!important}
+html #previews .ptab-idx{margin-left:22px!important}
