@@ -375,6 +375,10 @@ html[data-onze] footer{padding:28px!important}
 .gl-card img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block;margin-bottom:10px}
 .gl-card em{display:block;font-style:normal;opacity:.55;font-size:12px}
 @media(max-width:768px){.gl-hint p{display:none}.gl-cap{bottom:70px}.gl-arrows{top:auto!important;bottom:16px!important;left:16px!important;flex-direction:row;transform:none!important}.gl-list a{grid-template-columns:36px 1fr}.gl-lc,.gl-ld{display:none}.gl-view{display:none}}
+/* v8.1 · contacto: textos centrados (el justify global los desalineaba) */
+#contacto p{text-align:center!important}
+html[data-onze] #contacto div>p:first-child{font-size:13px!important;letter-spacing:.04em!important;color:#fff!important;opacity:.85}
+@media(max-width:768px){html[data-onze] #hero .hro,html[data-onze] #hero .hro span{letter-spacing:3px!important;font-size:13px!important;word-break:normal!important;overflow-wrap:normal!important}.gl-cap .gl-n{font-size:clamp(28px,8.5vw,44px)!important}}
 /* v8 · pasillo circular */
 .gl-pb{position:absolute;z-index:6;transform:translate(-50%,-50%);padding:12px 20px;border-radius:999px;background:#ff1a1a;color:#fff;font:600 14px/1 Inter,sans-serif;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .3s}
 .gl-stage.is-focus .gl-pb{pointer-events:auto}
