@@ -204,7 +204,7 @@ html[data-onze] .hbt .br:hover::after{background:#fff}
 html[data-onze] .hbt .bo{background:transparent!important;border:1px solid rgba(255,255,255,.25)!important;color:#fff!important}
 html[data-onze] .hbt .bo:hover{background:#fff!important;color:#0b0b0b!important}
 /* nav: quitar el costo de blur y mantener la animación solo en transform */
-#nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#0b0b0b!important}
+#nav,#nav.sc{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:transparent!important;border-bottom:0!important;transition:none!important}
 .roll b{transition:transform .35s cubic-bezier(.7,0,.2,1)}
 
 /* ── Tres pasos (Lo que hago) ── */
@@ -246,3 +246,54 @@ html[data-onze] .ncta{padding:8px 16px!important}
 #servicios .on-dither-c{position:absolute!important;z-index:0!important;top:0!important;right:0!important;left:auto!important;bottom:auto!important}
 html[data-onze] #hero .hn{padding-right:16vw!important;padding-left:0!important;text-align:center!important}
 @media(max-width:768px){html[data-onze] #hero .hn{padding:0!important}}
+
+/* ── nav v5: transparente, hover liviano (solo transform) ── */
+#nav{padding:22px 40px!important;gap:6px!important}
+#nav .nl{margin-right:auto}
+#nav .nls{gap:4px!important}
+#nav .nls a,#nav .nls a:not(.ncta):hover{transition:none!important;box-shadow:none!important;border-color:transparent!important;background:transparent!important;padding:8px 14px!important;color:#fff!important}
+#nav .nls a.ncta,#nav .nls a.ncta:hover{background:#fff!important;color:#0b0b0b!important;border-radius:999px!important;padding:8px 18px!important;margin-left:8px}
+#nav .nls a:not(.ncta) .roll{opacity:.9}
+#nav .nls a:not(.ncta):hover .roll{opacity:1}
+.roll,.roll b{contain:none}
+.roll{contain:layout paint}
+.roll b{transition:transform .45s cubic-bezier(.7,0,.2,1)!important}
+@media(max-width:900px){#nav{padding:16px 20px!important}}
+
+/* ── galería v5 (anillo curvo, estilo onze) ── */
+.on-gal{margin:8px;padding:96px 0 0;background:#0b0b0b;border-radius:20px;color:#fff;position:relative;overflow:hidden}
+.gl-head{padding:0 40px 28px}
+.gl-lab{margin:0 0 14px;font:500 13px/1.3 Inter,sans-serif;display:flex;align-items:center;gap:8px}
+.gl-lab::before{content:'';width:6px;height:6px;border-radius:50%;background:#fff}
+.gl-ttl{margin:0;font-size:clamp(48px,7vw,104px);font-weight:600;letter-spacing:-.06em;line-height:1}
+.gl-ttl sup{font-size:.28em;font-weight:500;vertical-align:top;margin-left:.1em;position:relative;top:.3em;letter-spacing:-.02em;opacity:.7}
+.gl-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 40px 20px;flex-wrap:wrap}
+.gl-pills{display:flex;gap:8px;flex-wrap:wrap}
+.gl-pill,.gl-all{height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font:500 14px/1 Inter,sans-serif;letter-spacing:-.02em;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;transition:background .3s cubic-bezier(.23,1,.32,1),color .3s,border-color .3s}
+.gl-pill:hover,.gl-all:hover{border-color:#fff}
+.gl-pill.is-on{background:#fff;color:#0b0b0b;border-color:#fff}
+.gl-stage{position:relative;height:min(78vh,760px);min-height:460px;margin:0 8px 8px;border-radius:16px;overflow:hidden;background:#0b0b0b;outline:none}
+.gl-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.gl-stage.is-drag .gl-canvas{cursor:grabbing}.gl-stage.is-hot .gl-canvas{cursor:pointer}
+.gl-ui{position:absolute;inset:0;pointer-events:none;color:#fff;font:500 13px/1.3 Inter,sans-serif;letter-spacing:-.02em}
+.gl-stage[data-theme=light] .gl-ui{color:#0b0b0b}
+.gl-ui>*{pointer-events:auto}
+.gl-arrows{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:10px}
+.gl-arrow{width:48px;height:48px;border-radius:50%;border:1px solid currentColor;background:rgba(0,0,0,.3);color:inherit;display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s,transform .2s,opacity .25s}
+.gl-arrow svg{width:18px;height:18px}.gl-arrow:hover:not(:disabled){background:#fff;color:#0b0b0b}.gl-arrow:active{transform:scale(.94)}.gl-arrow:disabled{opacity:.3;cursor:default}
+.gl-theme{position:absolute;right:20px;top:20px;display:inline-flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.12)}
+.gl-stage[data-theme=light] .gl-theme{background:rgba(0,0,0,.08)}
+.gl-theme button{min-height:36px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.gl-theme button[aria-pressed=true]{background:#fff;color:#0b0b0b}
+.gl-stage[data-theme=light] .gl-theme button[aria-pressed=true]{background:#0b0b0b;color:#fff}
+.gl-cap{position:absolute;left:28px;bottom:24px;max-width:min(360px,34%);pointer-events:none}
+.gl-cap>*{margin:0 0 6px;opacity:0;transform:translateY(10px)}
+.gl-cap.is-in>*{animation:on-cap .6s cubic-bezier(.23,1,.32,1) forwards}
+.gl-cap.is-in>*:nth-child(2){animation-delay:.05s}.gl-cap.is-in>*:nth-child(3){animation-delay:.1s}.gl-cap.is-in>*:nth-child(4){animation-delay:.15s}
+.gl-k{opacity:.6;font-variant-numeric:tabular-nums}
+.gl-n{font-size:clamp(22px,2.4vw,34px);font-weight:600;letter-spacing:-.05em;line-height:1.05}
+.gl-d{opacity:.7;font-weight:400}
+.gl-open{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;margin-top:8px;height:40px;padding:0 16px;border-radius:999px;background:#fff;color:#0b0b0b;text-decoration:none;font-weight:500}
+.gl-open i::before{content:'\2192';font-style:normal}
+.gl-stage[data-theme=light] .gl-open{background:#0b0b0b;color:#fff}
+@media(max-width:768px){.on-gal{padding-top:72px}.gl-head,.gl-bar{padding-left:20px;padding-right:20px}.gl-pills{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.gl-pill{flex:none}.gl-all{display:none}.gl-cap{left:20px;bottom:84px;max-width:calc(100% - 40px)}.gl-stage{height:72vh}.gl-theme{top:12px;right:12px}}
