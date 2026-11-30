@@ -119,7 +119,7 @@
     d.querySelectorAll('#nav .nls a').forEach(function(a){
       if(a.querySelector('.roll'))return;
       var tx=a.textContent.trim(),w=d.createElement('span');w.className='roll';w.setAttribute('aria-hidden','true');
-      for(var i=0;i<tx.length;i++){var b=d.createElement('b');var ch=tx[i]===' '?' ':tx[i];b.textContent=ch;b.setAttribute('data-c',ch);b.style.transitionDelay=(i*22)+'ms';w.appendChild(b)}
+      for(var i=0;i<tx.length;i++){var b=d.createElement('b');var ch=tx[i]===' '?' ':tx[i];b.textContent=ch;b.setAttribute('data-c',ch);b.style.transitionDelay=(i*45)+'ms';w.appendChild(b)}
       a.setAttribute('aria-label',tx);a.textContent='';a.appendChild(w);
     });
   }
@@ -257,7 +257,7 @@
         var dw=it.d.split(' '),ln='',ly=118,lines=0;dw.forEach(function(w){var t=ln?ln+' '+w:w;if(lx.measureText(t).width>1000&&lines<2){lx.fillText(ln,0,ly);ly+=48;lines++;ln=w}else ln=t});if(lines<2)lx.fillText(ln,0,ly);
         var ltx=new T.CanvasTexture(lc);ltx.encoding=T.sRGBEncoding;
         var lbl=new T.Mesh(new T.PlaneGeometry(2.0,.5),new T.MeshBasicMaterial({map:ltx,transparent:true,depthWrite:false}));lbl.position.set(-.05,.62,-R+.07);piv.add(lbl);
-        var wp=new T.Mesh(new T.PlaneGeometry(3.4,5),new T.MeshBasicMaterial({map:poolTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.55}));wp.position.set(0,2.2,-R-.2+.2);piv.add(wp);
+        var wp=new T.Mesh(new T.PlaneGeometry(2.6,4.6),new T.MeshBasicMaterial({map:poolTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.42}));wp.position.set(0,2.2,-R-.2+.2);piv.add(wp);
         var fp=new T.Mesh(new T.PlaneGeometry(4,4),new T.MeshBasicMaterial({map:poolTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));fp.rotation.x=-Math.PI/2;fp.position.set(0,.02,-R+1.7);piv.add(fp);pools.push(fp.material);
         return{piv:piv,m:mesh,ang:i*.4,tang:i*.4,sc:1,tsc:1,slot:i};
       });
@@ -328,7 +328,7 @@
     }
   }
 
-  ready(function(){roll();heroDither();servicios()});
+  ready(function(){roll()});
 
-  ready(function(){sentence();intro();words();gallery3d()});
+  ready(function(){intro();gallery3d()});
 })();
