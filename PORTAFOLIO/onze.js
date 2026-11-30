@@ -9,7 +9,7 @@
   /* intro */
   /* títulos literales en MAYÚSCULAS -> capitalizados (estilo onze) */
   function sentence(){
-    d.querySelectorAll('.st,.pn,.mttl,#contacto h2,.mi').forEach(function(el){
+    d.querySelectorAll('.st,.pn,.mttl,#contacto h2').forEach(function(el){
       var first=true;
       (function walk(n){
         n.childNodes.forEach(function(c){
@@ -119,7 +119,7 @@
     d.querySelectorAll('#nav .nls a').forEach(function(a){
       if(a.querySelector('.roll'))return;
       var tx=a.textContent.trim(),w=d.createElement('span');w.className='roll';w.setAttribute('aria-hidden','true');
-      for(var i=0;i<tx.length;i++){var b=d.createElement('b');var ch=tx[i]===' '?' ':tx[i];b.textContent=ch;b.setAttribute('data-c',ch);b.style.transitionDelay=(i*45)+'ms';w.appendChild(b)}
+      for(var i=0;i<tx.length;i++){var b=d.createElement('b');var ch=tx[i]===' '?' ':tx[i];b.textContent=ch;b.setAttribute('data-c',ch);b.style.transitionDelay=(i*22)+'ms';w.appendChild(b)}
       a.setAttribute('aria-label',tx);a.textContent='';a.appendChild(w);
     });
   }
@@ -226,9 +226,9 @@
       var W=stage.clientWidth,H=stage.clientHeight;
       var ren=new T.WebGLRenderer({antialias:true,alpha:false});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(W,H);ren.outputEncoding=T.sRGBEncoding;
       ren.domElement.className='gl-canvas';stage.insertBefore(ren.domElement,stage.firstChild);
-      var cv=ren.domElement,scene=new T.Scene(),cam=new T.PerspectiveCamera(W/H<1?70:48,W/H,.1,60);
+      var cv=ren.domElement,scene=new T.Scene(),cam=new T.PerspectiveCamera(W/H<1?70:58,W/H,.1,60);
       var R=7,RC=2.1,N=items.length;
-      var NIGHT={bg:0x0b0b0b,wall:0x151515,floor:0x0a0a0a,hemi:.04,pt:.12},DAY={bg:0xe6e6e6,wall:0xf1f1f1,floor:0xd6d6d6,hemi:1.05,pt:.45};
+      var NIGHT={bg:0x0b0b0b,wall:0x0e0e0e,floor:0x080808,hemi:.015,pt:.05},DAY={bg:0xe6e6e6,wall:0xf1f1f1,floor:0xd6d6d6,hemi:1.05,pt:.45};
       scene.background=new T.Color(NIGHT.bg);scene.fog=new T.Fog(NIGHT.bg,9,26);
       var hemi=new T.HemisphereLight(0xffffff,0x222222,NIGHT.hemi);scene.add(hemi);
       var pt=new T.PointLight(0xfff0dc,NIGHT.pt,14,1.5);scene.add(pt);
@@ -237,6 +237,7 @@
       var floor=new T.Mesh(new T.CircleGeometry(R+.45,72),floorM);floor.rotation.x=-Math.PI/2;scene.add(floor);
       var pc=d.createElement('canvas');pc.width=pc.height=128;var px=pc.getContext('2d'),gr=px.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,244,228,.95)');gr.addColorStop(.35,'rgba(255,244,228,.35)');gr.addColorStop(1,'rgba(255,244,228,0)');px.fillStyle=gr;px.fillRect(0,0,128,128);
       var poolTex=new T.CanvasTexture(pc),pools=[];
+      var wc=d.createElement('canvas');wc.width=wc.height=256;var wx=wc.getContext('2d'),wg=wx.createRadialGradient(128,128,0,128,128,128);wg.addColorStop(0,'rgba(255,240,215,1)');wg.addColorStop(.25,'rgba(255,240,215,.55)');wg.addColorStop(.6,'rgba(255,240,215,.1)');wg.addColorStop(1,'rgba(255,240,215,0)');wx.fillStyle=wg;wx.fillRect(0,0,256,256);var wallTex=new T.CanvasTexture(wc);
       /* guirnalda de luces */
       var K=140,anch=14,pts=[],bulbs=[];
       for(var k=0;k<K;k++){var t=k/K*Math.PI*2,fr=((k/K)*anch)%1,y=4.9-.55*Math.sin(fr*Math.PI),rr=R-.15;pts.push(new T.Vector3(Math.sin(t)*rr,y,-Math.cos(t)*rr));if(k%4===0)bulbs.push(Math.sin(t)*rr,y-.04,-Math.cos(t)*rr)}
@@ -247,7 +248,7 @@
       var posters=items.map(function(it,i){
         var piv=new T.Group();scene.add(piv);
         var ph=2.2,pw=ph*.75;
-        var frame=new T.Mesh(new T.BoxGeometry(pw+.14,ph+.14,.05),new T.MeshStandardMaterial({color:0x050505,roughness:.6}));frame.position.set(0,1.95,-R+.03);piv.add(frame);
+        var frame=new T.Mesh(new T.BoxGeometry(pw+.14,ph+.14,.05),new T.MeshStandardMaterial({color:0xf0f0f0,roughness:.5}));frame.position.set(0,1.95,-R+.03);piv.add(frame);
         var mat=new T.MeshBasicMaterial({color:0x2a2a2a});var mesh=new T.Mesh(new T.PlaneGeometry(pw,ph),mat);mesh.position.set(0,1.95,-R+.065);mesh.userData.i=i;piv.add(mesh);
         loader.load(it.s,function(tx){tx.encoding=T.sRGBEncoding;tx.anisotropy=4;mat.map=tx;mat.color.set(0xffffff);mat.needsUpdate=true;
           var a=tx.image.width/tx.image.height,h2=Math.min(ph,1.85/a),w2=h2*a;mesh.geometry.dispose();mesh.geometry=new T.PlaneGeometry(w2,h2);frame.geometry.dispose();frame.geometry=new T.BoxGeometry(w2+.14,h2+.14,.05)},undefined,function(){});
@@ -257,7 +258,7 @@
         var dw=it.d.split(' '),ln='',ly=118,lines=0;dw.forEach(function(w){var t=ln?ln+' '+w:w;if(lx.measureText(t).width>1000&&lines<2){lx.fillText(ln,0,ly);ly+=48;lines++;ln=w}else ln=t});if(lines<2)lx.fillText(ln,0,ly);
         var ltx=new T.CanvasTexture(lc);ltx.encoding=T.sRGBEncoding;
         var lbl=new T.Mesh(new T.PlaneGeometry(2.0,.5),new T.MeshBasicMaterial({map:ltx,transparent:true,depthWrite:false}));lbl.position.set(-.05,.62,-R+.07);piv.add(lbl);
-        var wp=new T.Mesh(new T.PlaneGeometry(2.6,4.6),new T.MeshBasicMaterial({map:poolTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.42}));wp.position.set(0,2.2,-R-.2+.2);piv.add(wp);
+        var wp=new T.Mesh(new T.PlaneGeometry(3.0,5.0),new T.MeshBasicMaterial({map:wallTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.55}));wp.position.set(0,2.2,-R-.2+.2);piv.add(wp);
         var fp=new T.Mesh(new T.PlaneGeometry(4,4),new T.MeshBasicMaterial({map:poolTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));fp.rotation.x=-Math.PI/2;fp.position.set(0,.02,-R+1.7);piv.add(fp);pools.push(fp.material);
         return{piv:piv,m:mesh,ang:i*.4,tang:i*.4,sc:1,tsc:1,slot:i};
       });
@@ -302,7 +303,7 @@
         stage.dataset.theme=b.dataset.t;stage.querySelectorAll('.gl-theme button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});mixT=b.dataset.t==='light'?1:0})});
       var vis=false;
       new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)requestAnimationFrame(loop)}).observe(stage);
-      addEventListener('resize',function(){var w=stage.clientWidth,h=stage.clientHeight;ren.setSize(w,h);cam.aspect=w/h;cam.fov=w/h<1?70:48;cam.updateProjectionMatrix()});
+      addEventListener('resize',function(){var w=stage.clientWidth,h=stage.clientHeight;ren.setSize(w,h);cam.aspect=w/h;cam.fov=w/h<1?70:58;cam.updateProjectionMatrix()});
       var look=new T.Vector3(),pos=new T.Vector3(),yaw=0,pit=0;
       function loop(){
         if(!vis)return;requestAnimationFrame(loop);
@@ -328,7 +329,7 @@
     }
   }
 
-  ready(function(){roll()});
+  ready(function(){roll();servicios()});
 
-  ready(function(){intro();gallery3d()});
+  ready(function(){sentence();intro();words();gallery3d()});
 })();
