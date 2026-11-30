@@ -5,7 +5,7 @@
   if(reduce)return;
   root.classList.add('js-m');
   // cortina
-  var home=/(^|\/)(index\.html)?$/.test(location.pathname);
+  var home=/(^|\/)(index\.html)?$/.test(location.pathname)&&!root.hasAttribute('data-onze');
   var wipe=d.createElement('div');wipe.className='m-wipe';
   function ready(fn){d.readyState!=='loading'?fn():d.addEventListener('DOMContentLoaded',fn)}
   ready(function(){
