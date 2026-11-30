@@ -1,0 +1,28 @@
+/* onze-pages.css · estilo de la home aplicado al resto de las páginas (proyectos, currículum) */
+:root{--on-grain:url(grain-dark.webp)}
+.on-grain,.trp,.trail{display:none!important}
+
+/* tipografía: Inter en todo, sin mayúsculas forzadas, tracking cerrado */
+html[data-onze] *{font-family:'Inter',system-ui,sans-serif!important;text-transform:none!important;letter-spacing:-.02em!important}
+html[data-onze] body{font-weight:500;background-color:#0b0b0b!important;background-image:var(--on-grain)!important}
+html[data-onze] :is(h1,h2,h3,.hero-title,.section-title,.hname,.hype-feed-title,.st,.nl){font-weight:600!important;letter-spacing:-.05em!important;line-height:1!important;font-style:normal!important}
+html[data-onze] :is(h2,.section-title,.st,.hype-feed-title) em{font-style:normal!important}
+
+/* nav: transparente, letras que giran, botón Contacto en pastilla */
+html[data-onze] nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:transparent!important;border-bottom:0!important;box-shadow:none!important;padding:22px 40px!important;gap:6px!important;transition:none!important}
+html[data-onze] nav .nl{font-size:24px!important;font-weight:500!important;letter-spacing:-.06em!important;margin-right:auto;text-decoration:none}
+html[data-onze] nav .nls{gap:4px!important}
+html[data-onze] nav .nls a,html[data-onze] nav .nls a:not(.ncta):hover{font-size:15px!important;font-weight:500!important;letter-spacing:-.02em!important;transition:none!important;box-shadow:none!important;border-color:transparent!important;background:transparent!important;padding:8px 14px!important;color:#fff!important}
+html[data-onze] nav .nls a.ncta,html[data-onze] nav .nls a.ncta:hover{background:#fff!important;color:#0b0b0b!important;border-radius:999px!important;clip-path:none!important;transform:none!important;padding:8px 18px!important;margin-left:8px}
+.roll{height:1.25em;line-height:1.25;display:inline-flex;overflow:hidden;vertical-align:middle;contain:layout paint}
+.roll b{font-weight:inherit;display:inline-flex;flex-direction:column;transition:transform .45s cubic-bezier(.7,0,.2,1);will-change:transform}
+.roll b::after{content:attr(data-c)}
+@media(hover:hover) and (pointer:fine){nav .nls a:hover .roll b{transform:translate3d(0,-50%,0)}}
+nav .nls a:focus-visible .roll b{transform:translate3d(0,-50%,0)}
+@media(max-width:900px){html[data-onze] nav{padding:16px 20px!important}}
+
+/* pie con grano y esquinas redondeadas */
+html[data-onze] footer{background-color:#141414!important;background-image:var(--on-grain)!important;margin:8px!important;border-radius:20px;border-top:0!important}
+
+/* botones de la portada de cada proyecto: pastilla */
+html[data-onze] :is(.btn,.hero-btn,.cta,.btn-primary,.btn-outline){border-radius:999px!important;clip-path:none!important}

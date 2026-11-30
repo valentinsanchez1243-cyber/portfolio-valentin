@@ -379,7 +379,14 @@ html[data-onze] footer{padding:28px!important}
 #contacto p{text-align:center!important}
 html[data-onze] #contacto div>p:first-child{font-size:13px!important;letter-spacing:.04em!important;color:#fff!important;opacity:.85}
 @media(max-width:768px){html[data-onze] #hero .hro,html[data-onze] #hero .hro span{letter-spacing:3px!important;font-size:13px!important;word-break:normal!important;overflow-wrap:normal!important}.gl-cap .gl-n{font-size:clamp(28px,8.5vw,44px)!important}}
+/* v9 · título del tipo de proyecto más chico */
+.gl-cap .gl-n{font-size:clamp(32px,4.4vw,68px)!important;margin-bottom:8px!important}
+.gl-cap{max-width:60%!important}
+@media(max-width:768px){.gl-cap .gl-n{font-size:clamp(26px,8vw,40px)!important}}
 /* v8 · pasillo circular */
 .gl-pb{position:absolute;z-index:6;transform:translate(-50%,-50%);padding:12px 20px;border-radius:999px;background:#ff1a1a;color:#fff;font:600 14px/1 Inter,sans-serif;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .3s}
 .gl-stage.is-focus .gl-pb{pointer-events:auto}
 .gl-canvas{cursor:grab}.gl-stage.is-drag .gl-canvas{cursor:grabbing}
+
+/* v10: sin selector Galería/Lista/Portadas */
+.gl-view{display:none!important}
