@@ -334,7 +334,7 @@ html[data-onze] .on-intro .on-hn{font-size:clamp(60px,10.6vw,156px)!important}
 html[data-onze] #hero .hn,html[data-onze] #hero .hn .acc,html[data-onze] .on-intro .on-hn,html[data-onze] .on-intro .on-hn *{font-family:'Bebas Neue','Fjalla One',sans-serif!important;font-weight:400!important;text-transform:uppercase!important;letter-spacing:-3px!important;font-style:normal!important}
 html[data-onze] #hero .hn,html[data-onze] .on-intro .on-hn{font-size:clamp(68px,13vw,185px)!important;line-height:.88!important;text-align:center!important;padding:0!important;width:100%!important}
 html[data-onze] #hero .hn .acc,html[data-onze] .on-intro .on-l.acc,html[data-onze] .on-intro .on-l.acc i{color:var(--r,#ff1a1a)!important}
-html[data-onze] #hero .hro,html[data-onze] #hero .hro span,html[data-onze] #hero .hro-char{font-family:'Outfit',sans-serif!important;font-size:clamp(14px,2vw,22px)!important;letter-spacing:6px!important;text-transform:uppercase!important;font-weight:400!important}
+html[data-onze] #hero .hro,html[data-onze] #hero .hro span,html[data-onze] #hero .hro-char{font-family:'Inter',sans-serif!important;font-size:clamp(14px,2vw,22px)!important;letter-spacing:6px!important;text-transform:uppercase!important;font-weight:400!important}
 html[data-onze] #hero .hbt a{font-family:'Outfit',sans-serif!important;font-size:.82rem!important;letter-spacing:4px!important;text-transform:uppercase!important;font-weight:400!important;display:inline-block!important;height:auto!important;padding:13px 32px!important;border-radius:0!important;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)!important;color:#fff!important}
 html[data-onze] #hero .hbt .br{background:var(--r,#ff1a1a)!important;border:0!important}
 html[data-onze] #hero .hbt .br::after{display:none}
@@ -342,7 +342,7 @@ html[data-onze] #hero .hbt .br:hover{background:var(--rb,#ff3b3b)!important}
 html[data-onze] #hero .hbt .bo{background:transparent!important;border:1px solid rgba(255,255,255,.22)!important}
 html[data-onze] #hero .hbt .bo:hover{background:transparent!important;border-color:var(--r,#ff1a1a)!important;color:var(--r,#ff1a1a)!important}
 html[data-onze] .mw{background:var(--r,#ff1a1a)!important;border:0!important;padding:25px 0!important}
-html[data-onze] .mw .mi{font-family:'Fjalla One',sans-serif!important;font-size:2.2rem!important;letter-spacing:3px!important;text-transform:uppercase!important;font-weight:bold!important;color:#fff!important;padding:0 32px}
+html[data-onze] .mw .mi{font-family:'Inter',sans-serif!important;font-size:2rem!important;letter-spacing:-.02em!important;text-transform:uppercase!important;font-weight:700!important;color:#fff!important;padding:0 32px}
 html[data-onze] .mw .md{color:rgba(255,255,255,.35)!important;font-size:2.2rem!important}
 @media(max-width:768px){html[data-onze] #hero .hn,html[data-onze] .on-intro .on-hn{font-size:clamp(52px,17vw,96px)!important}html[data-onze] .mw .mi,html[data-onze] .mw .md{font-size:1.5rem!important}}
 
