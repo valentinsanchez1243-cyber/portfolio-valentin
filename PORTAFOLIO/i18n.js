@@ -146,7 +146,7 @@ function startObs(){
 }
 
 /* ── switch ── */
-var CSS='.i18n-li{display:flex;align-items:center;margin-left:18px;margin-right:auto}#nav>a.nl{flex:0 0 auto!important;margin-right:0!important}#nav .nls{margin-left:0!important}@media(max-width:900px){.i18n-li{display:none}#nav .nls{margin-left:auto!important}}'+
+var CSS='.i18n-li{display:flex;align-items:center;margin-left:18px;margin-right:auto}#nav>a.nl{flex:0 0 auto!important;margin-right:0!important}#nav .nls{margin-left:0!important}@media(max-width:900px){.i18n-li{margin-left:auto;margin-right:12px}#nav .nls{margin-left:0!important}}'+
 '.i18n-sw{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;cursor:pointer;padding:10px 4px;-webkit-tap-highlight-color:transparent}'+
 '.i18n-sw .l{font:600 11px/1 "JetBrains Mono","SFMono-Regular",ui-monospace,monospace;letter-spacing:.08em;color:rgba(255,255,255,.45);transition:color .25s}'+
 '.i18n-sw[aria-checked=false] .l.es,.i18n-sw[aria-checked=true] .l.en{color:#fff}'+
