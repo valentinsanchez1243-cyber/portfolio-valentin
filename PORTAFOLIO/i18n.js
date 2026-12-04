@@ -83,7 +83,7 @@ function applyEN(scope){
       if(!grpOrig.has(g))grpOrig.set(g,g.innerHTML);
       var en=tr(g.textContent);if(en!==null)setChars(g,en);handled.push(g)});
     wordGroups(scope).forEach(function(p){
-      if(!grpOrig.has(p))grpOrig.set(p,p.innerHTML);
+      if(!grpOrig.has(p))grpOrig.set(p,[].slice.call(p.children).map(function(k){return k.textContent}));
       var en=tr(p.textContent);if(en!==null)setWords(p,en);handled.push(p)});
   }
   function inHandled(n){for(var i=0;i<handled.length;i++)if(handled[i].contains(n))return true;return false}
@@ -123,7 +123,7 @@ function restore(){
   while(n=w.nextNode()){if(txtOrig.has(n))n.nodeValue=txtOrig.get(n)}
   d.querySelectorAll('[alt],[title],[aria-label],[placeholder]').forEach(function(e){
     var m=attrOrig.get(e);if(!m)return;Object.keys(m).forEach(function(a){e.setAttribute(a,m[a])})});
-  d.querySelectorAll('.hro > span,.on-statement').forEach(function(g){if(grpOrig.has(g))g.innerHTML=grpOrig.get(g)});
+  d.querySelectorAll('.hro > span,.on-statement').forEach(function(g){var o=grpOrig.get(g);if(o===undefined)return;if(Array.isArray(o)){[].slice.call(g.children).forEach(function(k,i){k.textContent=o[i]||''})}else g.innerHTML=o});
 }
 
 /* ── observer: contenido que el sitio inyecta después ── */
