@@ -419,3 +419,24 @@ html #servicios .on-dither-c{inset:0!important;top:0!important;right:0!important
 /* v18: Quick Look sin ícono, solo número + nombre */
 html #previews .ptab-icon{display:none!important}
 html #previews .ptab-idx{margin-left:22px!important}
+
+/* ── Intro v2: el texto sale, una línea roja y la portada se abre desde el centro ── */
+.on-intro{clip-path:inset(0 0 0 0);transform:none!important;transition:clip-path 1s var(--on-ease-io) .75s!important}
+.on-intro.on-out{clip-path:inset(calc(50% - 1px) 0 calc(50% - 1px) 0);animation:onFade .35s ease 1.6s forwards}
+.on-intro.on-out .on-l i{transform:translateY(-115%);transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.on-intro.on-out .on-l.acc i{transition-delay:.06s}
+.on-intro::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--on-red);transform:scaleX(0);transform-origin:left center;transition:transform .45s var(--on-ease-io) .45s;pointer-events:none}
+.on-intro.on-out::after{transform:scaleX(1)}
+@keyframes onFade{to{opacity:0}}
+/* ── Nav: hover calmo (sin letras girando) ── */
+.roll{height:auto!important;overflow:visible!important}
+.roll b::after{display:none!important}
+#nav .nls a:hover .roll b,#nav .nls a:focus-visible .roll b,nav .nls a:hover .roll b,nav .nls a:focus-visible .roll b{transform:none!important}
+#nav .nls a:not(.ncta),nav .nls a:not(.ncta){position:relative}
+#nav .nls a:not(.ncta)::after,nav .nls a:not(.ncta)::after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left center;transition:transform .35s cubic-bezier(.23,1,.32,1)}
+@media(hover:hover) and (pointer:fine){#nav .nls a:not(.ncta):hover::after,nav .nls a:not(.ncta):hover::after{transform:scaleX(1)}}
+#nav .nls a:not(.ncta):focus-visible::after,nav .nls a:not(.ncta):focus-visible::after{transform:scaleX(1)}
+
+/* ── Galería: nombre del proyecto, más chico ── */
+.gl-cap .gl-n{font-size:clamp(26px,3.4vw,52px)!important;letter-spacing:-.045em!important;line-height:1!important;margin-bottom:8px!important}
+@media(max-width:768px){.gl-cap .gl-n{font-size:clamp(22px,6.5vw,34px)!important}}

@@ -133,3 +133,12 @@ html[data-onze] #experiencia .on-dither{position:absolute!important;inset:0!impo
 html[data-onze] #experiencia .on-sv{position:relative;z-index:1}
 body.gal-in #nav{}
 }
+
+/* ── Nav: hover calmo (sin letras girando) ── */
+.roll{height:auto!important;overflow:visible!important}
+.roll b::after{display:none!important}
+nav .nls a:hover .roll b,nav .nls a:focus-visible .roll b{transform:none!important}
+nav .nls a:not(.ncta){position:relative}
+nav .nls a:not(.ncta)::after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left center;transition:transform .35s cubic-bezier(.23,1,.32,1)}
+@media(hover:hover) and (pointer:fine){nav .nls a:not(.ncta):hover::after{transform:scaleX(1)}}
+nav .nls a:not(.ncta):focus-visible::after{transform:scaleX(1)}
