@@ -440,3 +440,21 @@ html #previews .ptab-idx{margin-left:22px!important}
 /* ── Galería: nombre del proyecto, más chico ── */
 .gl-cap .gl-n{font-size:clamp(26px,3.4vw,52px)!important;letter-spacing:-.045em!important;line-height:1!important;margin-bottom:8px!important}
 @media(max-width:768px){.gl-cap .gl-n{font-size:clamp(22px,6.5vw,34px)!important}}
+
+/* ===== Intro v3: puertas que se abren desde el centro ===== */
+.on-intro{background:transparent!important;clip-path:none!important;transition:none!important;animation:none!important;transform:none!important}
+.on-intro::before,.on-intro::after{content:"";position:absolute;left:0;right:0;margin:0;height:50.2%;background:#080808;z-index:0;pointer-events:none;transform-origin:center;transition:transform 1.05s cubic-bezier(.76,0,.24,1) .8s,box-shadow .3s ease .35s}
+.on-intro::before{top:0;bottom:auto;transform:none;box-shadow:inset 0 -2px 0 rgba(255,26,26,0)}
+.on-intro::after{top:auto;bottom:0;transform:none;box-shadow:inset 0 2px 0 rgba(255,26,26,0)}
+.on-intro.on-out::before{transform:translateY(-101%);box-shadow:inset 0 -2px 0 #ff1a1a}
+.on-intro.on-out::after{transform:translateY(101%);box-shadow:inset 0 2px 0 #ff1a1a}
+.on-intro .on-hn,.on-intro .on-skip{position:relative;z-index:2}
+.on-intro.on-out .on-l i{transform:translateY(-120%);transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.on-intro.on-out .on-skip{opacity:0;transition:opacity .2s}
+
+/* ===== Nav: hover nuevo (punto + atenuado de los demás) ===== */
+#nav .nls a:not(.ncta){transition:opacity .35s ease!important}
+#nav .nls:hover a:not(:hover):not(.ncta){opacity:.4}
+#nav .nls a:not(.ncta)::after{left:50%!important;right:auto!important;bottom:-2px!important;width:5px!important;height:5px!important;border-radius:50%!important;background:#ff1a1a!important;transform:translateX(-50%) scale(0)!important;transition:transform .35s cubic-bezier(.34,1.56,.64,1)!important}
+@media(hover:hover) and (pointer:fine){#nav .nls a:not(.ncta):hover::after{transform:translateX(-50%) scale(1)!important}}
+#nav .nls a:not(.ncta):focus-visible::after{transform:translateX(-50%) scale(1)!important}

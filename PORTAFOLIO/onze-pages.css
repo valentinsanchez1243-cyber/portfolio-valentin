@@ -142,3 +142,13 @@ nav .nls a:not(.ncta){position:relative}
 nav .nls a:not(.ncta)::after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left center;transition:transform .35s cubic-bezier(.23,1,.32,1)}
 @media(hover:hover) and (pointer:fine){nav .nls a:not(.ncta):hover::after{transform:scaleX(1)}}
 nav .nls a:not(.ncta):focus-visible::after{transform:scaleX(1)}
+
+/* ===== Nav: hover nuevo (punto + atenuado de los demás) ===== */
+nav .nls a:not(.ncta){transition:opacity .35s ease!important}
+nav .nls:hover a:not(:hover):not(.ncta){opacity:.4}
+nav .nls a:not(.ncta)::after{left:50%!important;right:auto!important;bottom:-2px!important;width:5px!important;height:5px!important;border-radius:50%!important;background:currentColor!important;transform:translateX(-50%) scale(0)!important;transition:transform .35s cubic-bezier(.34,1.56,.64,1)!important}
+@media(hover:hover) and (pointer:fine){nav .nls a:not(.ncta):hover::after{transform:translateX(-50%) scale(1)!important}}
+nav .nls a:not(.ncta):focus-visible::after{transform:translateX(-50%) scale(1)!important}
+/* párrafos legibles */
+.section-desc{text-align:left!important;hyphens:none!important}
+.section-desc+.section-desc{margin-top:16px}

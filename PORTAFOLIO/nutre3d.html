@@ -417,9 +417,10 @@
 .pjx:not(.open) .pjx-bar{display:none}
 }
 </style><link rel="stylesheet" href="motion.css?v=1795728571">
-<script defer src="motion.js?v=1795728571"></script><link rel="stylesheet" href="onze-pages.css?v=1796704510"><script defer src="onze-pages.js?v=1796704510"></script>
+<script defer src="motion.js?v=1795728571"></script><link rel="stylesheet" href="onze-pages.css?v=1796706425"><script defer src="onze-pages.js?v=1796706425"></script>
 <script src="i18n.js?v=1796704510" defer></script>
-<style>.premio-layout{align-items:center!important}.premio-video{flex:0 0 min(380px,100%);max-width:380px;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}.premio-video video{display:block;width:100%;height:auto}@media(max-width:900px){.premio-layout{flex-direction:column!important}.premio-video{max-width:340px;margin:0 auto}}</style>
+<style>.premio-layout{align-items:center!important}.premio-video{flex:0 0 min(440px,100%);max-width:440px;box-shadow:0 20px 60px rgba(0,0,0,.35)}@media(max-width:900px){.premio-layout{flex-direction:column!important}.premio-video{max-width:340px;margin:0 auto}}</style>
+<style>.premio-video{position:relative;aspect-ratio:1080/1350;overflow:hidden;border-radius:14px;background:#0a0212}.premio-video iframe{position:absolute;top:0;left:0;width:1080px;height:1350px;border:0;transform-origin:top left}</style>
 </head>
 <body>
 
@@ -479,10 +480,13 @@
     <div class="piezas-layout">
       <div class="piezas-text">
         <p class="section-desc">
-          Nutre3D nació en el <strong style="color:var(--w)">Hackatón “Narrativas Co-responsables” 2026</strong> de la Universidad Siglo 21: contar con lenguaje audiovisual una investigación real sobre alimentos impresos en 3D para <strong style="color:var(--w)">niños con selectividad alimentaria</strong>. Lo hicimos en equipo con Tomás Bertona y Jazmín Mares.
+          Nutre3D nació en el <strong style="color:var(--w)">Hackatón “Narrativas Co-responsables” 2026</strong> de la Universidad Siglo 21. El desafío: contar una investigación universitaria real, con lenguaje audiovisual y gráfico, para que la entienda alguien que no es del palo. La que nos tocó estudia cómo imprimir en 3D alimentos pensados para <strong style="color:var(--w)">niños con selectividad alimentaria</strong>: chicos que rechazan la comida por su color, su textura o su forma. Lo hicimos en equipo con Tomás Bertona y Jazmín Mares.
         </p>
         <p class="section-desc">
-          De ahí salió <strong style="color:var(--w)">“verdura imperfecta es tinta 3D”</strong>. Mi parte: dirección visual, motion graphics, edición de video y contenido para redes.
+          La investigación está en curso y todavía no tiene resultados, así que todo el contenido habla en tono de “se estudia” y “se busca”: sin prometer nada, sin culpar a las familias y sin reemplazar la consulta con un profesional. Lo que se imprime es una papilla con forma, hecha con verduras que normalmente se descartan por su aspecto, no por su calidad.
+        </p>
+        <p class="section-desc">
+          De ahí salió <strong style="color:var(--w)">“verdura imperfecta es tinta 3D”</strong> y una identidad de papel crema, verde profundo y un patrón en zigzag que remite a la impresión capa por capa. La bajamos a un sistema de contenido para Instagram, un video, una pieza gráfica y un sticker. Mi parte fue la dirección visual, el diseño gráfico, los motion graphics y la edición de video, junto con el copy y el contenido para redes.
         </p>
 
         <div class="tag-list">
@@ -524,7 +528,7 @@
           Fuimos uno de los dos equipos destacados y el premio fue una <strong style="color:var(--w)">Experiencia de Aceleración con IA</strong> en <strong style="color:var(--w)">Santex</strong>, empresa de desarrollo de software con oficinas en Córdoba, organizada junto a Siglo 21 y Technology with Purpose. Una jornada de trabajo real con inteligencia artificial: road map del proyecto, mapeo de actores y agentes de IA propios. Sin costo para las estudiantes.
         </p>
       </div>
-      <div class="premio-video"><video src="img/nutre3d-premio-santex.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Invitación al premio del hackatón"></video></div>
+      <div class="premio-video" id="premioFrame"><iframe data-src="img/flyer-premio-santex.html" title="Invitación al premio del hackatón: Experiencia de Aceleración con IA" scrolling="no" loading="lazy"></iframe></div>
     </div>
   </section>
 
@@ -540,7 +544,10 @@
         <div class="section-subtitle">— LA IDEA <span class="motif-tag"></span></div>
         <h2 class="section-title">Verdura imperfecta es <em>tinta 3D</em></h2>
         <p class="section-desc">
-          La materia prima es el descarte del mercado: verduras que no llegan a la góndola por verse “raras”. Con tres reglas, honestidad, empatía y claridad, armamos el copy de reels e historias.
+          La materia prima de la investigación es el descarte del mercado: tomate, hojas verdes y berenjena que no llegan a la góndola por verse “raros”. Corrimos el foco del problema: un plato puede ser demasiado para algunos chicos, por su color, su textura o su forma, y lo que se explora es darle otra forma a la comida. “Tinta 3D” pasó a ser la palabra que une todo.
+        </p>
+        <p class="section-desc">
+          Tres reglas ordenaron cada pieza. Honestidad: cero promesas, cero resultados. Empatía: la selectividad no es un capricho ni mala crianza, “no hiciste nada mal”. Claridad: lenguaje simple y una idea por pantalla. Con esas reglas armamos el copy de los reels y de las historias.
         </p>
         <div class="notice">Proyecto académico: la investigación está en curso y no comunica resultados. Las escenas ilustrativas del video se generaron con IA bajo dirección y edición propias.</div>
       </div>
@@ -753,5 +760,6 @@
       spy();
     })();
   </script>
+<script>(function(){var w=document.getElementById('premioFrame');if(!w)return;var f=w.querySelector('iframe');function fit(){f.style.transform='scale('+(w.clientWidth/1080)+')'}fit();addEventListener('resize',fit);if('ResizeObserver' in window)new ResizeObserver(fit).observe(w);var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){f.src=f.dataset.src;io.disconnect()}},{threshold:.25});io.observe(w)})();</script>
 </body>
 </html>
