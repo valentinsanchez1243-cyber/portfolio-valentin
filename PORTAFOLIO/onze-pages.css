@@ -150,5 +150,17 @@ nav .nls a:not(.ncta)::after{left:50%!important;right:auto!important;bottom:-2px
 @media(hover:hover) and (pointer:fine){nav .nls a:not(.ncta):hover::after{transform:translateX(-50%) scale(1)!important}}
 nav .nls a:not(.ncta):focus-visible::after{transform:translateX(-50%) scale(1)!important}
 /* párrafos legibles */
-.section-desc{text-align:left!important;hyphens:none!important}
-.section-desc+.section-desc{margin-top:16px}
+
+/* ===== Párrafos unificados en todos los proyectos ===== */
+html[data-onze] .section{max-width:1400px!important}
+html[data-onze] .overview-grid{grid-template-columns:1.1fr .9fr!important;gap:60px!important;align-items:center!important;max-width:none!important;margin:0!important}
+html[data-onze] .section-desc,html[data-onze] .alx-p,html[data-onze] .hype-feed-desc{font-family:'Inter',sans-serif!important;font-size:16px!important;line-height:1.7!important;letter-spacing:0!important;font-weight:400!important;text-align:justify!important;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto!important;max-width:720px!important;margin-top:0!important;margin-bottom:18px!important}
+html[data-onze] .section-desc:last-child,html[data-onze] .alx-p:last-child{margin-bottom:0!important}
+html[data-onze] .alx-p{margin-top:0!important}
+html[data-onze] .hype-post-caption,html[data-onze] .alx-pack p,html[data-onze] .alx-quote,html[data-onze] .piezas-text .vid-cap{text-align:left!important;hyphens:none!important}
+@media(max-width:768px){html[data-onze] .section-desc,html[data-onze] .alx-p,html[data-onze] .hype-feed-desc{font-size:15px!important;max-width:none!important}html[data-onze] .overview-grid{grid-template-columns:1fr!important;gap:28px!important}}
+html[data-onze] section[style*="max-width"]{max-width:1400px!important}
+html[data-onze] .hype-feed-wrap{padding-left:max(64px,calc(50vw - 636px))!important;padding-right:max(64px,calc(50vw - 636px))!important}
+@media(max-width:768px){html[data-onze] .hype-feed-wrap{padding-left:18px!important;padding-right:18px!important}}
+html[data-onze] section:not(.hero-banner):not(.hype-feed-wrap):not([class*="hero"]){max-width:1400px!important}
+html[data-onze] .hype-feed-wrap{max-width:none!important;margin-left:0!important;margin-right:0!important}
