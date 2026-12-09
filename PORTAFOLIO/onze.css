@@ -458,3 +458,5 @@ html #previews .ptab-idx{margin-left:22px!important}
 #nav .nls a:not(.ncta)::after{left:50%!important;right:auto!important;bottom:-2px!important;width:5px!important;height:5px!important;border-radius:50%!important;background:#ff1a1a!important;transform:translateX(-50%) scale(0)!important;transition:transform .35s cubic-bezier(.34,1.56,.64,1)!important}
 @media(hover:hover) and (pointer:fine){#nav .nls a:not(.ncta):hover::after{transform:translateX(-50%) scale(1)!important}}
 #nav .nls a:not(.ncta):focus-visible::after{transform:translateX(-50%) scale(1)!important}
+/* v7 · título de portada centrado en la pantalla */
+@media(min-width:769px){html[data-onze] #hero .hn{left:0!important;right:auto!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;text-align:center!important}}
