@@ -159,9 +159,9 @@
       transform: translate(-50%, -50%);
       width: 250px;
       height: 250px;
-      background: var(--rb);
-      filter: blur(150px);
-      opacity: 0.15;
+      background: radial-gradient(circle, var(--rb) 0%, transparent 70%);
+      width: 600px; height: 600px;
+      opacity: 0.12;
       z-index: -1;
     }
 
@@ -1034,6 +1034,8 @@
     .pjx-nm { font-size: .76rem; font-weight: 400; }
     .pjx-bar { height: 34px; background: #2a2a2a; }
 
+      .section{content-visibility:auto;contain-intrinsic-size:auto 900px}
+    video{will-change:auto}
   </style>
 <style>.meta2{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;margin:18px 0;font-family:'Outfit',sans-serif;font-size:.88rem}.meta2 dt{letter-spacing:3px;text-transform:uppercase;font-size:.68rem;color:var(--rb,var(--g,#FFD700));padding-top:2px}.meta2 dd{color:#d6d6d6;margin:0}/* pjx · colapsado estilo dock de Photoshop */
 @media (min-width:901px){
@@ -1304,21 +1306,30 @@
     }
 
     /* --- INTERSECTION OBSERVER (VIDEOS & REVEAL) --- */
+    const playing = new Set();
+    const MAXP = 3;
+    function playV(v){
+      if (v.dataset.src && !v.src) { v.src = v.dataset.src; delete v.dataset.src; }
+      playing.add(v);
+      while (playing.size > MAXP) { const o = playing.values().next().value; playing.delete(o); o.pause(); }
+      v.play().catch(()=>{});
+    }
+    // pre-carga liviana (solo metadata) cerca del viewport
+    const loadObs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        const v = e.target;
+        if (e.isIntersecting && v.dataset.src && !v.src) { v.src = v.dataset.src; delete v.dataset.src; v.preload = 'metadata'; }
+      });
+    }, { rootMargin: '300px 0px' });
+    // reproducción solo cuando está bien visible
     const vidObs = new IntersectionObserver(es => {
       es.forEach(e => {
         const v = e.target;
-        if (e.isIntersecting) {
-          if (v.dataset.src && !v.src) { v.src = v.dataset.src; delete v.dataset.src; }
-          if (v.preload === 'none') { v.preload = 'metadata'; v.load(); }
-          v.play().catch(()=>{});
-        } else {
-          v.pause();
-        }
+        if (e.intersectionRatio >= 0.5) playV(v);
+        else { playing.delete(v); v.pause(); }
       });
-    }, { threshold: 0.1, rootMargin: '150px 0px' });
-    document.querySelectorAll('video').forEach(v => {
-      vidObs.observe(v);
-    });
+    }, { threshold: [0, 0.5] });
+    document.querySelectorAll('video').forEach(v => { loadObs.observe(v); vidObs.observe(v); });
 
     const revealObs = new IntersectionObserver(es => {
       es.forEach(e => {
@@ -1451,7 +1462,7 @@
     });
 
     function loop(){
-      frameId = requestAnimationFrame(loop);
+      if (particles.length) frameId = requestAnimationFrame(loop); else { frameId = null; ctx.clearRect(0, 0, W, H); return; }
       ctx.clearRect(0, 0, W, H);
       for (var i = particles.length - 1; i >= 0; i--) {
         var p = particles[i];
@@ -1473,7 +1484,7 @@
         ctx.fill();
       }
     }
-    loop();
+    var _sp = spawnAt; spawnAt = function(x,y,n){ _sp(x,y,n); if(!frameId) frameId = requestAnimationFrame(loop); };
   })();
   </script>
 

@@ -460,3 +460,6 @@ html #previews .ptab-idx{margin-left:22px!important}
 #nav .nls a:not(.ncta):focus-visible::after{transform:translateX(-50%) scale(1)!important}
 /* v7 · título de portada centrado en la pantalla */
 @media(min-width:769px){html[data-onze] #hero .hn{left:0!important;right:auto!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;text-align:center!important}}
+/* v8 · el nombre de la intro cae exactamente donde está en la portada */
+html[data-onze] .on-intro .on-hn{line-height:.88!important}
+.on-intro .on-hn,.on-intro .on-hn .on-l{line-height:.88!important}
